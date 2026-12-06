@@ -17,152 +17,148 @@
   </script>
 
   <style>
-    /* Spinner overlay */
-    #spinner-overlay {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background: rgba(10, 12, 20, 0.92);
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      z-index: 9999;
-      opacity: 1;
-      transition: opacity 0.5s ease;
+    :root {
+      --bg: #090d16;
+      --surface: #111827;
+      --surface-hover: #172033;
+      --border: rgba(148, 163, 184, 0.16);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-strong: #0284c7;
     }
 
-    #spinner-overlay.hidden {
-      opacity: 0;
-      pointer-events: none;
-    }
-
-    .spinner {
-      border: 6px solid rgba(255, 255, 255, 0.15);
-      border-top: 6px solid #00ffcc;
-      border-radius: 50%;
-      width: 52px;
-      height: 52px;
-      animation: spin 1s linear infinite;
-    }
-
-    @keyframes spin {
-      0% { transform: rotate(0deg); }
-      100% { transform: rotate(360deg); }
-    }
-
-    /* Animated rave background */
-    body {
-      background: linear-gradient(270deg, #ff00cc, #3333ff, #00ffcc);
-      background-size: 600% 600%;
-      animation: gradientShift 15s ease infinite;
-      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    * {
+      box-sizing: border-box;
       margin: 0;
       padding: 0;
-      color: #fff;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      line-height: 1.6;
       overflow-x: hidden;
     }
 
-    @keyframes gradientShift {
-      0% { background-position: 0% 50%; }
-      50% { background-position: 100% 50%; }
-      100% { background-position: 0% 50%; }
-    }
-
-    p {
-      font-size: 16px;
-      line-height: 1.7;
-    }
-
-    /* Header glow */
+    /* Top Bar */
     header {
-      text-align: center;
-      padding: 20px;
-      font-size: clamp(1.8rem, 4vw, 2.8rem);
-      font-weight: bold;
-      text-shadow: 3px 3px #000;
-      animation: glow 2s infinite alternate;
+      border-bottom: 1px solid var(--border);
+      background: rgba(9, 13, 22, 0.9);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 50;
     }
 
-    @keyframes glow {
-      from { text-shadow: 0 0 10px #ff00cc, 0 0 20px #3333ff; }
-      to { text-shadow: 0 0 20px #00ffcc, 0 0 40px #ffcc00; }
-    }
-
-    /* Navigation bar */
-    nav {
-      text-align: center;
-      padding: 12px 15px 20px;
+    .header-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 16px 20px;
       display: flex;
-      justify-content: center;
+      justify-content: space-between;
+      align-items: center;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 14px;
+    }
+
+    .brand {
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .brand span {
+      color: var(--accent);
+    }
+
+    nav {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
     nav a {
+      color: var(--muted);
       text-decoration: none;
-      color: #fff;
-      font-weight: bold;
-      padding: 8px 16px;
+      font-size: 0.92rem;
+      font-weight: 500;
+      padding: 7px 12px;
       border-radius: 8px;
-      background: rgba(0,0,0,0.65);
-      box-shadow: 0 0 10px #ff00cc;
-      transition: 0.3s;
+      transition: color 0.2s, background 0.2s;
     }
 
     nav a:hover {
-      background: #00ffcc;
-      color: #000;
-      box-shadow: 0 0 20px #00ffcc;
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.06);
     }
 
-    .hero-intro {
-      max-width: 720px;
-      margin: 0 auto 10px;
-      padding: 0 20px;
-      text-align: center;
+    /* Hero */
+    .hero {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 40px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
     }
 
-    .hero-intro p {
-      background: rgba(0, 0, 0, 0.55);
-      padding: 14px 18px;
-      border-radius: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.15);
+    .hero h1 {
+      font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.2;
     }
 
-    /* Search bar */
-    .search-wrapper {
-      text-align: center;
-      margin: 20px auto 10px;
-      padding: 0 15px;
+    .hero p {
+      color: var(--muted);
+      max-width: 600px;
+      font-size: 1rem;
+    }
+
+    /* Search */
+    .toolbar {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 12px 20px 8px;
     }
 
     #searchInput {
-      padding: 11px 16px;
       width: 100%;
-      max-width: 420px;
+      max-width: 380px;
+      padding: 11px 14px;
       border-radius: 10px;
-      border: 2px solid #00ffcc;
-      background: rgba(0, 0, 0, 0.75);
-      color: #fff;
-      font-size: 16px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.95rem;
       outline: none;
+      transition: border-color 0.2s;
+    }
+
+    #searchInput:focus {
+      border-color: var(--accent);
     }
 
     #searchInput::placeholder {
-      color: #cbd5e1;
+      color: #64748b;
     }
 
-    /* Game grid & pages */
+    /* Games Grid */
     .game-grid {
-      padding: 20px 30px 10px;
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 16px 20px 24px;
     }
 
     .page {
       display: none;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-      gap: 25px;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 18px;
     }
 
     .page.active,
@@ -170,152 +166,188 @@
       display: grid;
     }
 
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(16px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
     .game-card {
-      background: rgba(0,0,0,0.75);
-      border-radius: 15px;
-      overflow: hidden;
-      box-shadow: 0 0 20px rgba(0,0,0,0.8);
-      transition: transform 0.35s, box-shadow 0.35s, border-color 0.35s;
-      border: 2px solid transparent;
-      animation: fadeIn 0.6s ease forwards;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      transition: transform 0.2s, border-color 0.2s, background 0.2s;
     }
 
     .game-card:hover {
-      transform: translateY(-6px) scale(1.02);
-      box-shadow: 0 0 28px #ffcc00;
-      border-color: #00ffcc;
+      transform: translateY(-3px);
+      border-color: rgba(56, 189, 248, 0.45);
+      background: var(--surface-hover);
     }
 
     .game-card.hidden-search {
       display: none;
     }
 
-    iframe {
+    .tag {
+      align-self: flex-start;
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.1);
+      padding: 4px 8px;
+      border-radius: 6px;
+    }
+
+    .game-card h2 {
+      font-size: 1.08rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-top: 8px;
+      letter-spacing: -0.01em;
+    }
+
+    .play-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       width: 100%;
-      height: 460px;
-      border: none;
-      display: block;
-      background: #111;
+      padding: 9px 14px;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #06101a;
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-decoration: none;
+      transition: background 0.2s;
     }
 
-    @media (max-width: 768px) {
-      .game-grid {
-        padding: 15px;
-      }
-      iframe {
-        height: 300px;
-      }
-    }
-
-    h2 {
-      text-align: center;
-      margin: 14px 10px;
-      font-size: 1.35em;
-      color: #ffcc00;
-      text-shadow: 1px 1px #000;
-      transition: 0.3s;
-    }
-
-    h2:hover {
-      color: #00ffcc;
-      text-shadow: 0 0 15px #00ffcc;
+    .play-btn:hover {
+      background: #7dd3fc;
     }
 
     /* Pagination */
     .pagination {
-      text-align: center;
-      margin: 25px 0 35px;
+      max-width: 1160px;
+      margin: 12px auto 36px;
+      padding: 0 20px;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
     }
 
     .pagination button {
-      background: rgba(0,0,0,0.75);
-      color: #ffcc00;
-      border: 2px solid #00ffcc;
-      padding: 10px 16px;
-      margin: 5px;
-      font-size: 16px;
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      font-size: 0.9rem;
+      font-weight: 600;
       cursor: pointer;
       border-radius: 8px;
-      transition: 0.25s;
+      transition: all 0.2s;
     }
 
     .pagination button:hover {
-      background: #00ffcc;
-      color: #000;
+      color: var(--text);
+      border-color: rgba(148, 163, 184, 0.4);
     }
 
     .pagination button.active {
-      background: #ffcc00;
-      color: #000;
-      font-weight: bold;
+      background: var(--accent);
+      color: #06101a;
+      border-color: var(--accent);
     }
 
+    /* Info Box */
     .info-section {
-      max-width: 900px;
-      margin: 35px auto;
-      padding: 20px;
-      text-align: center;
-      background: rgba(0, 0, 0, 0.55);
-      border-radius: 14px;
+      max-width: 1160px;
+      margin: 0 auto 40px;
+      padding: 0 20px;
     }
 
-    /* Footer glow */
+    .info-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+    }
+
+    .info-box h2 {
+      font-size: 1.15rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .info-box p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      max-width: 720px;
+    }
+
+    /* Footer */
     footer {
+      border-top: 1px solid var(--border);
+      background: #060911;
+      padding: 28px 20px;
       text-align: center;
-      padding: 20px;
-      font-size: 1.3em;
-      font-weight: bold;
-      background: rgba(0,0,0,0.88);
-      color: #ffcc00;
-      letter-spacing: 2px;
-      text-shadow: 0 0 12px #ff00cc;
-      border-top: 3px solid #00ffcc;
+      color: var(--muted);
+      font-size: 0.88rem;
     }
 
-    footer a {
-      color: #00ffcc;
+    .footer-brand {
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 10px;
+      letter-spacing: 0.04em;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-links a {
+      color: var(--muted);
       text-decoration: none;
-      font-size: 1rem;
-      letter-spacing: normal;
-      margin: 0 8px;
+      transition: color 0.2s;
     }
 
-    footer a:hover {
-      color: #ffcc00;
-      text-decoration: underline;
+    .footer-links a:hover {
+      color: var(--accent);
     }
   </style>
 </head>
 <body>
-  <div id="spinner-overlay">
-    <div class="spinner"></div>
-  </div>
 
-  <header>🎮 Crazy Gaming Hub 🎮</header>
+  <header>
+    <div class="header-inner">
+      <a href="index.html" class="brand">Crazy <span>Gaming Hub</span></a>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="#games-top">Games</a>
+        <a href="blog.html">Blog</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
 
-  <nav>
-    <a href="index.html">Home</a>
-    <a href="#games-top">Games</a>
-    <a href="blog.html">Blog</a>
-    <a href="contact.html">Contact</a>
-  </nav>
-
-  <div class="hero-intro" id="games-top">
+  <section class="hero" id="games-top">
+    <h1>Click. Play. Repeat.</h1>
     <p>
-      <strong>Click. Play. Repeat.</strong> Instant browser games with zero downloads, zero sign-ups, and smooth performance on desktop or mobile.
+      Instant browser games with zero downloads, zero sign-ups, and smooth performance on desktop or mobile.
     </p>
-  </div>
+  </section>
 
-  <div class="search-wrapper">
+  <div class="toolbar">
     <input
       type="text"
       id="searchInput"
-      placeholder="Search games by name..."
+      placeholder="Search games..."
       onkeyup="searchGames()"
     />
   </div>
@@ -324,168 +356,258 @@
     <!-- PAGE 1 -->
     <div class="page active">
       <div class="game-card">
-        <h2>Action Arcade Blitz</h2>
-        <iframe data-src="https://html5.gamedistribution.com/dd2ab5adad664c508d3fa032bd19e8c8/" loading="lazy"></iframe>
+        <div>
+          <span class="tag">Arcade</span>
+          <h2>Crazy Tunnel</h2>
+        </div>
+        <a class="play-btn" href="https://html5.gamedistribution.com/dd2ab5adad664c508d3fa032bd19e8c8/" target="_blank" rel="noopener noreferrer">Play Now</a>
       </div>
 
       <div class="game-card">
-        <h2>Casual Chill Challenge</h2>
-        <iframe data-src="https://html5.gamedistribution.com/ad01a468819748e7a9ce560dcfa4b5cf/" loading="lazy"></iframe>
+        <div>
+          <span class="tag">Sports</span>
+          <h2>Champions FC</h2>
+        </div>
+        <a class="play-btn" href="https://html5.gamedistribution.com/ad01a468819748e7a9ce560dcfa4b5cf/" target="_blank" rel="noopener noreferrer">Play Now</a>
       </div>
 
       <div class="game-card">
-        <h2>Survival Zone</h2>
-        <iframe data-src="https://html5.gamedistribution.com/2a7a74f769ea40babd7d55ed7704af44/" loading="lazy"></iframe>
+        <div>
+          <span class="tag">Survival</span>
+          <h2>Survive The Night</h2>
+        </div>
+        <a class="play-btn" href="https://html5.gamedistribution.com/2a7a74f769ea40babd7d55ed7704af44/" target="_blank" rel="noopener noreferrer">Play Now</a>
       </div>
 
       <div class="game-card">
-        <h2>Target Shooter Arena</h2>
-        <iframe data-src="https://html5.gamedistribution.com/53ad84c4f3b440f2b65d5382fadf731f/" loading="lazy"></iframe>
+        <div>
+          <span class="tag">Action</span>
+          <h2>Target Shooter Arena</h2>
+        </div>
+        <a class="play-btn" href="https://html5.gamedistribution.com/53ad84c4f3b440f2b65d5382fadf731f/" target="_blank" rel="noopener noreferrer">Play Now</a>
       </div>
 
       <div class="game-card">
-        <h2>Pocket Arcade Dash</h2>
-        <iframe data-src="https://html5.gamedistribution.com/5439e7734cf14dd082fe993be28b99db/" loading="lazy"></iframe>
+        <div>
+          <span class="tag">Racing</span>
+          <h2>Luxury Highway Cars</h2>
+        </div>
+        <a class="play-btn" href="https://html5.gamedistribution.com/5439e7734cf14dd082fe993be28b99db/" target="_blank" rel="noopener noreferrer">Play Now</a>
       </div>
     </div>
 
     <!-- PAGE 2 -->
     <div class="page">
       <div class="game-card">
-        <h2>Hyper Arena Showdown</h2>
-        <iframe data-src="https://html5.gamedistribution.com/f38d251c8d8a4477aabde9953d8ac971/" scrolling="no" loading="lazy"></iframe>
+        <div>
+          <span class="tag">Action</span>
+          <h2>Hyper Arena Showdown</h2>
+        </div>
+        <a class="play-btn" href="https://html5.gamedistribution.com/f38d251c8d8a4477aabde9953d8ac971/" target="_blank" rel="noopener noreferrer">Play Now</a>
       </div>
 
       <div class="game-card">
-        <h2>Turbo Browser Runner</h2>
-        <iframe data-src="https://html5.gamedistribution.com/343ae1f841604180b7b4cf511da9ab5b/" scrolling="no" loading="lazy"></iframe>
+        <div>
+          <span class="tag">Arcade</span>
+          <h2>Turbo Browser Runner</h2>
+        </div>
+        <a class="play-btn" href="https://html5.gamedistribution.com/343ae1f841604180b7b4cf511da9ab5b/" target="_blank" rel="noopener noreferrer">Play Now</a>
       </div>
 
       <div class="game-card">
-        <h2>Combat Strike 3D</h2>
-        <iframe data-src="https://html5.gamedistribution.com/b207ec567c824d109249a0cd7c552275/" scrolling="no" loading="lazy"></iframe>
+        <div>
+          <span class="tag">Action</span>
+          <h2>Combat Strike 3D</h2>
+        </div>
+        <a class="play-btn" href="https://html5.gamedistribution.com/b207ec567c824d109249a0cd7c552275/" target="_blank" rel="noopener noreferrer">Play Now</a>
       </div>
 
       <div class="game-card">
-        <h2>Multiplayer Brawl</h2>
-        <iframe data-src="https://html5.gamedistribution.com/e07da43b39e443738d6a84a4a6255c32/" scrolling="no" loading="lazy"></iframe>
+        <div>
+          <span class="tag">Multiplayer</span>
+          <h2>Multiplayer Brawl</h2>
+        </div>
+        <a class="play-btn" href="https://html5.gamedistribution.com/e07da43b39e443738d6a84a4a6255c32/" target="_blank" rel="noopener noreferrer">Play Now</a>
       </div>
 
       <div class="game-card">
-        <h2>Endless Score Runner</h2>
-        <iframe data-src="https://html5.gamedistribution.com/6ccf5ab92bf4469ea1988aafaba35ca2/" scrolling="no" loading="lazy"></iframe>
+        <div>
+          <span class="tag">Arcade</span>
+          <h2>Endless Score Runner</h2>
+        </div>
+        <a class="play-btn" href="https://html5.gamedistribution.com/6ccf5ab92bf4469ea1988aafaba35ca2/" target="_blank" rel="noopener noreferrer">Play Now</a>
       </div>
     </div>
 
     <!-- PAGE 3 -->
     <div class="page">
       <div class="game-card">
-        <h2>Relax & Tap</h2>
-        <iframe data-src="https://html5.gamedistribution.com/d27907a8189e423da6fca6b580bfbf84/" scrolling="no" loading="lazy"></iframe>
+        <div>
+          <span class="tag">Casual</span>
+          <h2>Relax & Tap</h2>
+        </div>
+        <a class="play-btn" href="https://html5.gamedistribution.com/d27907a8189e423da6fca6b580bfbf84/" target="_blank" rel="noopener noreferrer">Play Now</a>
       </div>
 
       <div class="game-card">
-        <h2>High Score Arcade</h2>
-        <iframe data-src="https://html5.gamedistribution.com/6e17d0861e424f3aba356d9e2138b395/" scrolling="no" loading="lazy"></iframe>
+        <div>
+          <span class="tag">Arcade</span>
+          <h2>High Score Arcade</h2>
+        </div>
+        <a class="play-btn" href="https://html5.gamedistribution.com/6e17d0861e424f3aba356d9e2138b395/" target="_blank" rel="noopener noreferrer">Play Now</a>
       </div>
 
       <div class="game-card">
-        <h2>Last Stand Survival</h2>
-        <iframe data-src="https://html5.gamedistribution.com/bb3deebf6a6b43dd97ded3010fa16a00/" scrolling="no" loading="lazy"></iframe>
+        <div>
+          <span class="tag">Survival</span>
+          <h2>Last Stand Survival</h2>
+        </div>
+        <a class="play-btn" href="https://html5.gamedistribution.com/bb3deebf6a6b43dd97ded3010fa16a00/" target="_blank" rel="noopener noreferrer">Play Now</a>
       </div>
 
       <div class="game-card">
-        <h2>Quick Reflexes</h2>
-        <iframe data-src="https://html5.gamedistribution.com/53fc51e1231447d5b5b85e03c2829e47/" scrolling="no" loading="lazy"></iframe>
+        <div>
+          <span class="tag">Arcade</span>
+          <h2>Quick Reflexes</h2>
+        </div>
+        <a class="play-btn" href="https://html5.gamedistribution.com/53fc51e1231447d5b5b85e03c2829e47/" target="_blank" rel="noopener noreferrer">Play Now</a>
       </div>
 
       <div class="game-card">
-        <h2>Coffee Break Arcade</h2>
-        <iframe data-src="https://html5.gamedistribution.com/cf93ca785ae64b8e9d19444bd54e5976/" scrolling="no" loading="lazy"></iframe>
+        <div>
+          <span class="tag">Casual</span>
+          <h2>Coffee Break Arcade</h2>
+        </div>
+        <a class="play-btn" href="https://html5.gamedistribution.com/cf93ca785ae64b8e9d19444bd54e5976/" target="_blank" rel="noopener noreferrer">Play Now</a>
       </div>
     </div>
 
     <!-- PAGE 4 -->
     <div class="page">
       <div class="game-card">
-        <h2>HTML5 Arcade Deluxe</h2>
-        <iframe data-src="https://html5.gamedistribution.com/561d4a2d831d4630a9c29b2c51a3a5bf/" scrolling="no" loading="lazy"></iframe>
+        <div>
+          <span class="tag">Arcade</span>
+          <h2>HTML5 Arcade Deluxe</h2>
+        </div>
+        <a class="play-btn" href="https://html5.gamedistribution.com/561d4a2d831d4630a9c29b2c51a3a5bf/" target="_blank" rel="noopener noreferrer">Play Now</a>
       </div>
 
       <div class="game-card">
-        <h2>Battlefield Clash</h2>
-        <iframe data-src="https://html5.gamedistribution.com/b19adff25c044cacb3accf8fbc02a5e5/" scrolling="no" loading="lazy"></iframe>
+        <div>
+          <span class="tag">Action</span>
+          <h2>Battlefield Clash</h2>
+        </div>
+        <a class="play-btn" href="https://html5.gamedistribution.com/b19adff25c044cacb3accf8fbc02a5e5/" target="_blank" rel="noopener noreferrer">Play Now</a>
       </div>
 
       <div class="game-card">
-        <h2>Instant Arcade Joy</h2>
-        <iframe data-src="https://html5.gamedistribution.com/1adf969783854409b65b5ccb0873ea8a/" scrolling="no" loading="lazy"></iframe>
+        <div>
+          <span class="tag">Casual</span>
+          <h2>Instant Arcade Joy</h2>
+        </div>
+        <a class="play-btn" href="https://html5.gamedistribution.com/1adf969783854409b65b5ccb0873ea8a/" target="_blank" rel="noopener noreferrer">Play Now</a>
       </div>
 
       <div class="game-card">
-        <h2>Speed Reflex Rush</h2>
-        <iframe data-src="https://html5.gamedistribution.com/2f54e43a475543e0b05a5209e75a9d29/" scrolling="no" loading="lazy"></iframe>
+        <div>
+          <span class="tag">Racing</span>
+          <h2>Speed Reflex Rush</h2>
+        </div>
+        <a class="play-btn" href="https://html5.gamedistribution.com/2f54e43a475543e0b05a5209e75a9d29/" target="_blank" rel="noopener noreferrer">Play Now</a>
       </div>
 
       <div class="game-card">
-        <h2>Arcade Champion</h2>
-        <iframe data-src="https://html5.gamedistribution.com/6b91889aa08e40ffbc1c09be1a8e81ce/" scrolling="no" loading="lazy"></iframe>
+        <div>
+          <span class="tag">Arcade</span>
+          <h2>Arcade Champion</h2>
+        </div>
+        <a class="play-btn" href="https://html5.gamedistribution.com/6b91889aa08e40ffbc1c09be1a8e81ce/" target="_blank" rel="noopener noreferrer">Play Now</a>
       </div>
     </div>
 
     <!-- PAGE 5 -->
     <div class="page">
       <div class="game-card">
-        <h2>Obby Football Soccer 3D</h2>
-        <iframe data-src="https://html5.gamedistribution.com/7c03475573ec4a31b3926cc32b29bff1/?gd_sdk_referrer_url=https://gamedistribution.com/games/obby-football-soccer-3d/" loading="lazy" scrolling="no"></iframe>
+        <div>
+          <span class="tag">Action</span>
+          <h2>Obby Football Soccer 3D</h2>
+        </div>
+        <a class="play-btn" href="https://html5.gamedistribution.com/7c03475573ec4a31b3926cc32b29bff1/" target="_blank" rel="noopener noreferrer">Play Now</a>
       </div>
 
       <div class="game-card">
-        <h2>Racing Ball Adventure</h2>
-        <iframe data-src="https://html5.gamedistribution.com/ddb44f5a2ab242969f0e5df218cb0640/?gd_sdk_referrer_url=https://gamedistribution.com/games/racing-ball-adventure/" loading="lazy"></iframe>
+        <div>
+          <span class="tag">Racing</span>
+          <h2>Racing Ball Adventure</h2>
+        </div>
+        <a class="play-btn" href="https://html5.gamedistribution.com/ddb44f5a2ab242969f0e5df218cb0640/" target="_blank" rel="noopener noreferrer">Play Now</a>
       </div>
 
       <div class="game-card">
-        <h2>Find The Vampire</h2>
-        <iframe data-src="https://html5.gamedistribution.com/172e0bd0c40442dbae3d4adb42a98433/?gd_sdk_referrer_url=https://gamedistribution.com/games/find-the-vampire/" loading="lazy"></iframe>
+        <div>
+          <span class="tag">Puzzle</span>
+          <h2>Find The Vampire</h2>
+        </div>
+        <a class="play-btn" href="https://html5.gamedistribution.com/172e0bd0c40442dbae3d4adb42a98433/" target="_blank" rel="noopener noreferrer">Play Now</a>
       </div>
 
       <div class="game-card">
-        <h2>Accurate 2D</h2>
-        <iframe data-src="https://html5.gamedistribution.com/28cddc44643242c49335fbe7dbd4354d/?gd_sdk_referrer_url=https://gamedistribution.com/games/accurate-2d/" loading="lazy"></iframe>
+        <div>
+          <span class="tag">Arcade</span>
+          <h2>Accurate 2D</h2>
+        </div>
+        <a class="play-btn" href="https://html5.gamedistribution.com/28cddc44643242c49335fbe7dbd4354d/" target="_blank" rel="noopener noreferrer">Play Now</a>
       </div>
 
       <div class="game-card">
-        <h2>Escape School Duel</h2>
-        <iframe data-src="https://html5.gamedistribution.com/29de0276f9474d58a609a813e9a81cdd/?gd_sdk_referrer_url=https://gamedistribution.com/games/escape-school-duel/" loading="lazy"></iframe>
+        <div>
+          <span class="tag">Action</span>
+          <h2>Escape School Duel</h2>
+        </div>
+        <a class="play-btn" href="https://html5.gamedistribution.com/29de0276f9474d58a609a813e9a81cdd/" target="_blank" rel="noopener noreferrer">Play Now</a>
       </div>
     </div>
 
     <!-- PAGE 6 -->
     <div class="page">
       <div class="game-card">
-        <h2>Slinky Color Sort</h2>
-        <iframe data-src="https://html5.gamedistribution.com/19558675273b4c0c92bb03c9cfd2d4f4/?gd_sdk_referrer_url=https://gamedistribution.com/games/slinky-color-sort/" loading="lazy"></iframe>
+        <div>
+          <span class="tag">Puzzle</span>
+          <h2>Slinky Color Sort</h2>
+        </div>
+        <a class="play-btn" href="https://html5.gamedistribution.com/19558675273b4c0c92bb03c9cfd2d4f4/" target="_blank" rel="noopener noreferrer">Play Now</a>
       </div>
 
       <div class="game-card">
-        <h2>Fish Love Pins</h2>
-        <iframe data-src="https://html5.gamedistribution.com/bc1f30dfe09445d7846658feaeaacb4d/?gd_sdk_referrer_url=https://gamedistribution.com/games/fish-love-pins/" loading="lazy"></iframe>
+        <div>
+          <span class="tag">Puzzle</span>
+          <h2>Fish Love Pins</h2>
+        </div>
+        <a class="play-btn" href="https://html5.gamedistribution.com/bc1f30dfe09445d7846658feaeaacb4d/" target="_blank" rel="noopener noreferrer">Play Now</a>
       </div>
 
       <div class="game-card">
-        <h2>Wood Screw Puzzle</h2>
-        <iframe data-src="https://html5.gamedistribution.com/334b4139271f4f84853307086906a805/?gd_sdk_referrer_url=https://gamedistribution.com/games/wood-screw-puzzle/" loading="lazy"></iframe>
+        <div>
+          <span class="tag">Puzzle</span>
+          <h2>Wood Screw Puzzle</h2>
+        </div>
+        <a class="play-btn" href="https://html5.gamedistribution.com/334b4139271f4f84853307086906a805/" target="_blank" rel="noopener noreferrer">Play Now</a>
       </div>
 
       <div class="game-card">
-        <h2>Ocean Kids Back To School</h2>
-        <iframe data-src="https://html5.gamedistribution.com/0a4b7dfd0f75461f84e79b9878b25302/?gd_sdk_referrer_url=https://gamedistribution.com/games/ocean-kids-back-to-school/" loading="lazy"></iframe>
+        <div>
+          <span class="tag">Casual</span>
+          <h2>Ocean Kids Back To School</h2>
+        </div>
+        <a class="play-btn" href="https://html5.gamedistribution.com/0a4b7dfd0f75461f84e79b9878b25302/" target="_blank" rel="noopener noreferrer">Play Now</a>
       </div>
 
       <div class="game-card">
-        <h2>Ice Cream Inc.</h2>
-        <iframe data-src="https://html5.gamedistribution.com/df147ef62c7c489d9969c2b8fd28e7ff/?gd_sdk_referrer_url=https://gamedistribution.com/games/ice-cream-inc./" loading="lazy"></iframe>
+        <div>
+          <span class="tag">Casual</span>
+          <h2>Ice Cream Inc.</h2>
+        </div>
+        <a class="play-btn" href="https://html5.gamedistribution.com/df147ef62c7c489d9969c2b8fd28e7ff/" target="_blank" rel="noopener noreferrer">Play Now</a>
       </div>
     </div>
   </div>
@@ -493,20 +615,22 @@
   <div class="pagination" id="pagination"></div>
 
   <section class="info-section">
-    <h2>Level Up Your Gameplay</h2>
-    <p>
-      Built by <strong>SEHANWAL BRO'S</strong>, Crazy Gaming Hub curates fast-loading HTML5 browser games that run smoothly on low-end devices and slower connections with no sign-up required. Check out our blog for tips, guides, and fresh game picks!
-    </p>
+    <div class="info-box">
+      <h2>Level Up Your Gameplay</h2>
+      <p>
+        Built by SEHANWAL BRO'S, Crazy Gaming Hub curates fast-loading HTML5 browser games that run smoothly on low-end devices and slower connections with no sign-up required. Check out our blog for tips, guides, and fresh game picks.
+      </p>
+    </div>
   </section>
 
   <footer>
-    <div>SEHANWAL BRO'S</div>
-    <div style="margin-top: 10px;">
-      <a href="blog.html">Blog</a> |
-      <a href="about.html">About Us</a> |
-      <a href="contact.html">Contact Us</a> |
-      <a href="privacy-policy.html">Privacy Policy</a> |
-      <a href="terms.html">Terms & Conditions</a>
+    <div class="footer-brand">SEHANWAL BRO'S</div>
+    <div class="footer-links">
+      <a href="blog.html">Blog</a>
+      <a href="about.html">About Us</a>
+      <a href="contact.html">Contact Us</a>
+      <a href="privacy-policy.html">Privacy Policy</a>
+      <a href="terms.html">Terms &amp; Conditions</a>
     </div>
   </footer>
 
@@ -515,32 +639,12 @@
     const pagination = document.getElementById("pagination");
     let currentPageIndex = 0;
 
-    function loadIframes(page) {
-      page.querySelectorAll("iframe").forEach(iframe => {
-        if (!iframe.src && iframe.dataset.src) {
-          iframe.src = iframe.dataset.src;
-        }
-      });
-    }
-
-    function unloadIframes(page) {
-      page.querySelectorAll("iframe").forEach(iframe => {
-        iframe.removeAttribute("src");
-      });
-    }
-
     function showPage(index, scrollTop = true) {
       currentPageIndex = index;
       pages.forEach((page, i) => {
         page.classList.remove("search-active");
         page.querySelectorAll(".game-card").forEach(card => card.classList.remove("hidden-search"));
-        if (i === index) {
-          page.classList.add("active");
-          loadIframes(page);
-        } else {
-          page.classList.remove("active");
-          unloadIframes(page);
-        }
+        page.classList.toggle("active", i === index);
       });
 
       document.querySelectorAll(".pagination button").forEach((btn, i) => {
@@ -575,7 +679,8 @@
 
         page.querySelectorAll(".game-card").forEach(card => {
           const title = card.querySelector("h2").textContent.toLowerCase();
-          if (title.includes(query)) {
+          const tag = card.querySelector(".tag").textContent.toLowerCase();
+          if (title.includes(query) || tag.includes(query)) {
             card.classList.remove("hidden-search");
             pageHasMatch = true;
           } else {
@@ -583,27 +688,9 @@
           }
         });
 
-        if (pageHasMatch) {
-          page.classList.add("search-active");
-          loadIframes(page);
-        } else {
-          page.classList.remove("search-active");
-          unloadIframes(page);
-        }
+        page.classList.toggle("search-active", pageHasMatch);
       });
     }
-
-    window.addEventListener("load", () => {
-      const spinnerOverlay = document.getElementById("spinner-overlay");
-      if (spinnerOverlay) {
-        setTimeout(() => {
-          spinnerOverlay.classList.add("hidden");
-          setTimeout(() => {
-            spinnerOverlay.style.display = "none";
-          }, 500);
-        }, 600);
-      }
-    });
   </script>
 </body>
 </html>
