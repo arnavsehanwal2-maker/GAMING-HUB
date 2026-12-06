@@ -1,191 +1,90 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta name="google-adsense-account" content="ca-pub-1008569892562180">
-  <style>
-  p {
-    font-family: Arial, sans-serif;
-    font-size: 16px;
-    line-height: 1.7;
-  }
-  /* Spinner overlay */
-  #spinner-overlay {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(255, 255, 255, 0.9);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    z-index: 9999;
-
-    /* Fade-out effect */
-    opacity: 1; /* fully visible at start */
-    transition: opacity 0.5s ease; /* fade smoothly */
-  }
-
-  /* When hidden, fade out */
-  #spinner-overlay.hidden {
-    opacity: 0;
-    pointer-events: none; /* prevent clicks while fading */
-  }
-
-  /* Spinner circle */
-  .spinner {
-    border: 6px solid #f3f3f3; /* light gray */
-    border-top: 6px solid #3498db; /* blue */
-    border-radius: 50%;
-    width: 50px;
-    height: 50px;
-    animation: spin 1s linear infinite;
-  }
-
-  /* Spin animation */
-  @keyframes spin {
-    0% { transform: rotate(0deg); }
-    100% { transform: rotate(360deg); }
-  }
-</style>
-
- 
-  <title>Crazy Gaming Hub – Play Free Online Games</title>
-
-<meta name="description" content="Crazy Gaming Hub is a free online gaming website where you can play fun browser games instantly. No downloads, just play and enjoy.">
-
-  <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-8RVFPRPJWE"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-8RVFPRPJWE');
-</script>
-  <meta name="google-adsense-account" content="ca-pub-1008569892562180">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Crazy Gaming Hub</title>
+  <meta name="google-adsense-account" content="ca-pub-1008569892562180">
+  <title>Crazy Gaming Hub – Play Free Online Games</title>
+  <meta name="description" content="Instant browser games with zero downloads, zero sign-ups, and smooth performance on any device. Play action, racing, puzzle, and arcade games free.">
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-8RVFPRPJWE"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-8RVFPRPJWE');
+  </script>
+
   <style>
-  /* Spinner overlay */
-#spinner-overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: rgba(255, 255, 255, 0.9);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  z-index: 9999;
-}
-
-/* Spinner circle */
-.spinner {
-  border: 6px solid #f3f3f3; /* light gray */
-  border-top: 6px solid #3498db; /* blue */
-  border-radius: 50%;
-  width: 50px;
-  height: 50px;
-  animation: spin 1s linear infinite;
-}
-
-/* Spin animation */
-@keyframes spin {
-  0% { transform: rotate(0deg); }
-  100% { transform: rotate(360deg); }
-}
-
-  /* Fade animation for games */
-@keyframes fadeIn {
-  from { opacity: 0; transform: translateY(20px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-.game {
-  opacity: 0; /* start hidden */
-  animation: fadeIn 0.8s forwards;
-}
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(20px); }
-      to { opacity: 1; transform: translateY(0); }
+    /* Spinner overlay */
+    #spinner-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(10, 12, 20, 0.92);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+      opacity: 1;
+      transition: opacity 0.5s ease;
     }
 
-    .game {
+    #spinner-overlay.hidden {
       opacity: 0;
-      animation: fadeIn 0.8s forwards;
+      pointer-events: none;
     }
-  @media (max-width: 768px) {
-  iframe {
-    height: 300px;
-  }
-}
 
-  /* Pagination */
-.page {
-  display: none;
-}
+    .spinner {
+      border: 6px solid rgba(255, 255, 255, 0.15);
+      border-top: 6px solid #00ffcc;
+      border-radius: 50%;
+      width: 52px;
+      height: 52px;
+      animation: spin 1s linear infinite;
+    }
 
-.page.active {
-  display: grid;
-}
-
-.pagination {
-  text-align: center;
-  margin: 30px 0;
-}
-
-.pagination button {
-  background: rgba(0,0,0,0.7);
-  color: #ffcc00;
-  border: 2px solid #00ffcc;
-  padding: 10px 15px;
-  margin: 5px;
-  font-size: 16px;
-  cursor: pointer;
-  border-radius: 8px;
-  transition: 0.3s;
-}
-
-.pagination button:hover {
-  background: #00ffcc;
-  color: #000;
-}
-
-.pagination button.active {
-  background: #ffcc00;
-  color: #000;
-  font-weight: bold;
-}
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
 
     /* Animated rave background */
     body {
       background: linear-gradient(270deg, #ff00cc, #3333ff, #00ffcc);
       background-size: 600% 600%;
       animation: gradientShift 15s ease infinite;
-      font-family: 'Comic Sans MS', cursive, sans-serif;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
       margin: 0;
       padding: 0;
       color: #fff;
       overflow-x: hidden;
     }
+
     @keyframes gradientShift {
       0% { background-position: 0% 50%; }
       50% { background-position: 100% 50%; }
       100% { background-position: 0% 50%; }
     }
 
+    p {
+      font-size: 16px;
+      line-height: 1.7;
+    }
+
     /* Header glow */
     header {
       text-align: center;
       padding: 20px;
-      font-size: 2.8em;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
       font-weight: bold;
       text-shadow: 3px 3px #000;
       animation: glow 2s infinite alternate;
     }
+
     @keyframes glow {
       from { text-shadow: 0 0 10px #ff00cc, 0 0 20px #3333ff; }
       to { text-shadow: 0 0 20px #00ffcc, 0 0 40px #ffcc00; }
@@ -194,548 +93,517 @@
     /* Navigation bar */
     nav {
       text-align: center;
-      padding: 15px;
+      padding: 12px 15px 20px;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
     }
+
     nav a {
-      margin: 0 15px;
       text-decoration: none;
       color: #fff;
       font-weight: bold;
-      padding: 8px 15px;
+      padding: 8px 16px;
       border-radius: 8px;
-      background: rgba(0,0,0,0.6);
+      background: rgba(0,0,0,0.65);
       box-shadow: 0 0 10px #ff00cc;
       transition: 0.3s;
     }
+
     nav a:hover {
       background: #00ffcc;
       color: #000;
       box-shadow: 0 0 20px #00ffcc;
     }
 
-    /* Game grid */
-    .game-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-      gap: 25px;
-      padding: 30px;
+    .hero-intro {
+      max-width: 720px;
+      margin: 0 auto 10px;
+      padding: 0 20px;
+      text-align: center;
     }
+
+    .hero-intro p {
+      background: rgba(0, 0, 0, 0.55);
+      padding: 14px 18px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    /* Search bar */
+    .search-wrapper {
+      text-align: center;
+      margin: 20px auto 10px;
+      padding: 0 15px;
+    }
+
+    #searchInput {
+      padding: 11px 16px;
+      width: 100%;
+      max-width: 420px;
+      border-radius: 10px;
+      border: 2px solid #00ffcc;
+      background: rgba(0, 0, 0, 0.75);
+      color: #fff;
+      font-size: 16px;
+      outline: none;
+    }
+
+    #searchInput::placeholder {
+      color: #cbd5e1;
+    }
+
+    /* Game grid & pages */
+    .game-grid {
+      padding: 20px 30px 10px;
+    }
+
+    .page {
+      display: none;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 25px;
+    }
+
+    .page.active,
+    .page.search-active {
+      display: grid;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
     .game-card {
-      background: rgba(0,0,0,0.7);
+      background: rgba(0,0,0,0.75);
       border-radius: 15px;
       overflow: hidden;
-      box-shadow: 0 0 20px #000;
-      transition: transform 0.4s, box-shadow 0.4s;
+      box-shadow: 0 0 20px rgba(0,0,0,0.8);
+      transition: transform 0.35s, box-shadow 0.35s, border-color 0.35s;
       border: 2px solid transparent;
-      perspective: 1000px;
+      animation: fadeIn 0.6s ease forwards;
     }
+
     .game-card:hover {
-      transform: rotateY(10deg) scale(1.07);
-      box-shadow: 0 0 30px #ffcc00;
-      border: 2px solid #00ffcc;
+      transform: translateY(-6px) scale(1.02);
+      box-shadow: 0 0 28px #ffcc00;
+      border-color: #00ffcc;
     }
+
+    .game-card.hidden-search {
+      display: none;
+    }
+
     iframe {
       width: 100%;
-      height: 500px;
+      height: 460px;
       border: none;
+      display: block;
+      background: #111;
     }
+
+    @media (max-width: 768px) {
+      .game-grid {
+        padding: 15px;
+      }
+      iframe {
+        height: 300px;
+      }
+    }
+
     h2 {
       text-align: center;
-      margin: 12px 0;
-      font-size: 1.5em;
+      margin: 14px 10px;
+      font-size: 1.35em;
       color: #ffcc00;
       text-shadow: 1px 1px #000;
       transition: 0.3s;
     }
+
     h2:hover {
       color: #00ffcc;
       text-shadow: 0 0 15px #00ffcc;
-      transform: scale(1.1);
+    }
+
+    /* Pagination */
+    .pagination {
+      text-align: center;
+      margin: 25px 0 35px;
+    }
+
+    .pagination button {
+      background: rgba(0,0,0,0.75);
+      color: #ffcc00;
+      border: 2px solid #00ffcc;
+      padding: 10px 16px;
+      margin: 5px;
+      font-size: 16px;
+      cursor: pointer;
+      border-radius: 8px;
+      transition: 0.25s;
+    }
+
+    .pagination button:hover {
+      background: #00ffcc;
+      color: #000;
+    }
+
+    .pagination button.active {
+      background: #ffcc00;
+      color: #000;
+      font-weight: bold;
+    }
+
+    .info-section {
+      max-width: 900px;
+      margin: 35px auto;
+      padding: 20px;
+      text-align: center;
+      background: rgba(0, 0, 0, 0.55);
+      border-radius: 14px;
     }
 
     /* Footer glow */
     footer {
       text-align: center;
-      padding: 25px;
-      font-size: 2em;
+      padding: 20px;
+      font-size: 1.3em;
       font-weight: bold;
-      background: rgba(0,0,0,0.85);
+      background: rgba(0,0,0,0.88);
       color: #ffcc00;
-      letter-spacing: 4px;
-      text-shadow: 0 0 15px #ff00cc;
-      border-top: 4px solid #00ffcc;
-      animation: footerPulse 2s infinite alternate;
+      letter-spacing: 2px;
+      text-shadow: 0 0 12px #ff00cc;
+      border-top: 3px solid #00ffcc;
     }
-    @keyframes footerPulse {
-      from { text-shadow: 0 0 10px #ff00cc; }
-      to { text-shadow: 0 0 25px #00ffcc; }
-/* Ad card styling */
-.ad-card {
-  background: rgba(255, 255, 255, 0.1);
-  border-radius: 15px;
-  text-align: center;
-  padding: 20px;
-  box-shadow: 0 0 20px #ff00cc;
-  transition: transform 0.3s, box-shadow 0.3s;
-}
 
-.ad-card:hover {
-  transform: scale(1.05);
-  box-shadow: 0 0 30px #00ffcc;
-}
+    footer a {
+      color: #00ffcc;
+      text-decoration: none;
+      font-size: 1rem;
+      letter-spacing: normal;
+      margin: 0 8px;
+    }
 
-.ad-box {
-  background: rgba(0,0,0,0.6);
-  border: 2px dashed #ffcc00;
-  padding: 40px;
-  color: #ffcc00;
-  font-size: 1.2em;
-  text-shadow: 0 0 10px #00ffcc;
-}
+    footer a:hover {
+      color: #ffcc00;
+      text-decoration: underline;
     }
   </style>
 </head>
 <body>
   <div id="spinner-overlay">
-  <div class="spinner"></div>
-</div>
+    <div class="spinner"></div>
+  </div>
 
   <header>🎮 Crazy Gaming Hub 🎮</header>
 
-    <nav>
-    <a href="#">Home</a>
-    <a href="#">Games</a>
-    <a href="#">Contact</a>
-    </nav>
-  <section>
-  <h2>Welcome to Gaming Hub – Play Free Online Games Anytime</h2>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="#games-top">Games</a>
+    <a href="blog.html">Blog</a>
+    <a href="contact.html">Contact</a>
+  </nav>
 
-  <p>
-    Gaming Hub is your ultimate destination to play the best free online games
-    directly in your browser without downloading or installing anything.
-    Whether you enjoy action games, shooting challenges, racing adventures,
-    arcade fun, or survival missions, our platform brings together a wide
-    collection of exciting games for players of all ages.
-  </p>
-
-  <p>
-    Our goal is to provide a fast, safe, and enjoyable gaming experience.
-    All games on Gaming Hub are carefully selected to ensure smooth
-    performance, engaging gameplay, and easy accessibility on both desktop
-    and mobile devices. You can start playing instantly with just one click,
-    making Gaming Hub perfect for quick entertainment during breaks,
-    free time, or relaxation after a long day.
-  </p>
-
-  <p>
-    In addition to free browser games, Gaming Hub also features a growing
-    gaming blog where you can read helpful guides, tips, reviews, and the
-    latest updates from the world of mobile and online gaming. Our articles
-    cover popular titles like battle royale games, racing games, strategy
-    games, and casual mobile games, helping players improve their skills and
-    discover new favorites.
-  </p>
-
-  <p>
-    We believe gaming should be simple, fun, and accessible to everyone.
-    That is why Gaming Hub focuses on lightweight, high-quality games that
-    run smoothly even on low-end devices and slower internet connections.
-    No sign-up is required—just open a game and start playing instantly.
-  </p>
-
-  <p>
-    Bookmark Gaming Hub and visit regularly to explore newly added games,
-    fresh blog content, and exciting gaming experiences. Whether you are a
-    casual player or a passionate gamer, Gaming Hub is the perfect place to
-    enjoy free online entertainment anytime, anywhere.
-  </p>
-</section>
-  
-<div class="game-grid">
-  
-<!-- SEARCH BAR -->
-<div style="text-align:center; margin:20px;">
-  <input
-    type="text"
-    id="searchInput"
-    placeholder="Search games..."
-    onkeyup="searchGames()"
-    style="padding:10px; width:80%; max-width:400px; border-radius:8px; border:1px solid #555; font-size:16px;"
-  />
-</div>
-
-  <!-- PAGE 1 -->
-  <div class="page active">
-    <!-- Game 1 -->
-    <div class="game-card">
-      <h2>Play Action Arcade Game Online – Fast & Fun</h2>
-      <iframe data-src="https://html5.gamedistribution.com/dd2ab5adad664c508d3fa032bd19e8c8/"loading="lazy">></iframe>
-    </div>
-
-    <!-- Game 2 -->
-    <div class="game-card">
-      <h2>Play Casual Fun Game Online – Relax & Enjoy</h2>
-      <iframe data-src="https://html5.gamedistribution.com/ad01a468819748e7a9ce560dcfa4b5cf/"loading="lazy">></iframe>
-    </div>
-
-    <!-- Game 3 -->
-    <div class="game-card">
-      <h2>Play Survival Game Online – Stay Alive</h2>
-      <iframe data-src="https://html5.gamedistribution.com/2a7a74f769ea40babd7d55ed7704af44/"loading="lazy">></iframe>
-    </div>
-
-    <!-- Game 4 -->
-    <div class="game-card">
-      <h2>Play Free Shooting Game Online – No Download</h2>
-      <iframe data-src="https://html5.gamedistribution.com/53ad84c4f3b440f2b65d5382fadf731f/"loading="lazy">></iframe>
-    </div>
-
-    <!-- Game 5 -->
-    <div class="game-card">
-      <h2>Play Mobile-Friendly Game Online – Smooth Gameplay</h2>
-      <iframe data-src="https://html5.gamedistribution.com/5439e7734cf14dd082fe993be28b99db/"loading="lazy">></iframe>
-    </div>
+  <div class="hero-intro" id="games-top">
+    <p>
+      <strong>Click. Play. Repeat.</strong> Instant browser games with zero downloads, zero sign-ups, and smooth performance on desktop or mobile.
+    </p>
   </div>
 
-  <!-- PAGE 2 -->
-  <div class="page">
-    <!-- Game 6 -->
-<div class="game-card">
-  <h2>Play Ultimate Free Online Game – Try Now</h2>
-  <iframe data-src="https://html5.gamedistribution.com/f38d251c8d8a4477aabde9953d8ac971/?gd_sdk_referrer_url=https://www.example.com/games/{game-path}" scrolling="no" frameborder="0"loading="lazy">></iframe>
-</div>
-
-<!-- Game 7 -->
-<div class="game-card">
-  <h2>Play Fun Browser Game Online – No Signup</h2>
-  <iframe data-src="https://html5.gamedistribution.com/343ae1f841604180b7b4cf511da9ab5b/?gd_sdk_referrer_url=https://www.example.com/games/{game-path}" scrolling="no" frameborder="0"loading="lazy">></iframe>
-</div>
-
-<!-- Game 8 -->
-<div class="game-card">
-  <h2>Play Combat Action Game Online – Intense Battles</h2>
-  <iframe data-src="https://html5.gamedistribution.com/b207ec567c824d109249a0cd7c552275/?gd_sdk_referrer_url=https://www.example.com/games/{game-path}" scrolling="no" frameborder="0"loading="lazy">></iframe>
-</div>
-
-<!-- Game 9 -->
-<div class="game-card">
-  <h2>Play Multiplayer Browser Game Online</h2>
-  <iframe data-src="https://html5.gamedistribution.com/e07da43b39e443738d6a84a4a6255c32/?gd_sdk_referrer_url=https://www.example.com/games/{game-path}" scrolling="no" frameborder="0"loading="lazy">></iframe>
-</div>
-
-<!-- Game 10 -->
-<div class="game-card">
-  <h2>Play Endless Arcade Game Online – Beat Your Score</h2>
-  <iframe data-src="https://html5.gamedistribution.com/6ccf5ab92bf4469ea1988aafaba35ca2/?gd_sdk_referrer_url=https://www.example.com/games/{game-path}" scrolling="no" frameborder="0"loading="lazy">></iframe>
-</div>
+  <div class="search-wrapper">
+    <input
+      type="text"
+      id="searchInput"
+      placeholder="Search games by name..."
+      onkeyup="searchGames()"
+    />
   </div>
 
-  <!-- PAGE 3 -->
-  <div class="page">
-    <!-- Game 11 -->
-<div class="game-card">
-  <h2>Casual Fun Game – Easy & Relaxing Play</h2>
-  <iframe data-src="https://html5.gamedistribution.com/d27907a8189e423da6fca6b580bfbf84/?gd_sdk_referrer_url=https://www.example.com/games/{game-path}" scrolling="no" frameborder="0"loading="lazy">></iframe>
-</div>
+  <div class="game-grid">
+    <!-- PAGE 1 -->
+    <div class="page active">
+      <div class="game-card">
+        <h2>Action Arcade Blitz</h2>
+        <iframe data-src="https://html5.gamedistribution.com/dd2ab5adad664c508d3fa032bd19e8c8/" loading="lazy"></iframe>
+      </div>
 
-<!-- Game 12 -->
-<div class="game-card">
-  <h2>Endless Arcade Game – Beat the High Score</h2>
-  <iframe data-src="https://html5.gamedistribution.com/6e17d0861e424f3aba356d9e2138b395/?gd_sdk_referrer_url=https://www.example.com/games/{game-path}" scrolling="no" frameborder="0"loading="lazy">></iframe>
-</div>
+      <div class="game-card">
+        <h2>Casual Chill Challenge</h2>
+        <iframe data-src="https://html5.gamedistribution.com/ad01a468819748e7a9ce560dcfa4b5cf/" loading="lazy"></iframe>
+      </div>
 
-<!-- Game 13 -->
-<div class="game-card">
-  <h2>Survival Challenge Game – Stay Alive</h2>
-  <iframe data-src="https://html5.gamedistribution.com/bb3deebf6a6b43dd97ded3010fa16a00/?gd_sdk_referrer_url=https://www.example.com/games/{game-path}" scrolling="no" frameborder="0"loading="lazy">></iframe>
-</div>
+      <div class="game-card">
+        <h2>Survival Zone</h2>
+        <iframe data-src="https://html5.gamedistribution.com/2a7a74f769ea40babd7d55ed7704af44/" loading="lazy"></iframe>
+      </div>
 
-<!-- Game 14 -->
-<div class="game-card">
-  <h2>Mobile Friendly Game – Smooth Gameplay</h2>
-  <iframe data-src="https://html5.gamedistribution.com/53fc51e1231447d5b5b85e03c2829e47/?gd_sdk_referrer_url=https://www.example.com/games/{game-path}" scrolling="no" frameborder="0"loading="lazy">></iframe>
-</div>
+      <div class="game-card">
+        <h2>Target Shooter Arena</h2>
+        <iframe data-src="https://html5.gamedistribution.com/53ad84c4f3b440f2b65d5382fadf731f/" loading="lazy"></iframe>
+      </div>
 
-<!-- Game 15 -->
-<div class="game-card">
-  <h2>Time Killer Arcade Game – Quick Fun</h2>
-  <iframe data-src="https://html5.gamedistribution.com/cf93ca785ae64b8e9d19444bd54e5976/?gd_sdk_referrer_url=https://www.example.com/games/{game-path}" scrolling="no" frameborder="0"loading="lazy">></iframe>
-</div>
-
-</div>
-
-  </div>
-
-  <!-- PAGE 4 -->
-  <div class="page">
-    <!-- Game 16 -->
-<div class="game-card">
-  <h2>Free HTML5 Browser Game – Instant Play</h2>
-  <iframe data-src="https://html5.gamedistribution.com/561d4a2d831d4630a9c29b2c51a3a5bf/?gd_sdk_referrer_url=https://www.example.com/games/{game-path}" scrolling="no" frameborder="0"loading="lazy">></iframe>
-</div>
-
-<!-- Game 17 -->
-<div class="game-card">
-  <h2>Combat Action Game – Intense Battles</h2>
-  <iframe data-src="https://html5.gamedistribution.com/b19adff25c044cacb3accf8fbc02a5e5/?gd_sdk_referrer_url=https://www.example.com/games/{game-path}" scrolling="no" frameborder="0"loading="lazy"></iframe>
-</div>
-
-<!-- Game 18 -->
-<div class="game-card">
-  <h2>Fun Browser Game – No Signup Required</h2>
-  <iframe data-src="https://html5.gamedistribution.com/1adf969783854409b65b5ccb0873ea8a/?gd_sdk_referrer_url=https://www.example.com/games/{game-path}" scrolling="no" frameborder="0"loading="lazy">></iframe>
-</div>
-
-<!-- Game 19 -->
-<div class="game-card">
-  <h2>Fast Paced Arcade Game – Test Your Reflexes</h2>
-  <iframe data-src="https://html5.gamedistribution.com/2f54e43a475543e0b05a5209e75a9d29/?gd_sdk_referrer_url=https://www.example.com/games/{game-path}" scrolling="no" frameborder="0"loading="lazy">></iframe>
-</div>
-
-<!-- Game 20 -->
-<div class="game-card">
-  <h2>Ultimate Free Online Game – Play Now</h2>
-  <iframe data-src="https://html5.gamedistribution.com/6b91889aa08e40ffbc1c09be1a8e81ce/?gd_sdk_referrer_url=https://www.example.com/games/{game-path}" scrolling="no" frameborder="0"loading="lazy">></iframe>
-</div>
-  </div>
-
+      <div class="game-card">
+        <h2>Pocket Arcade Dash</h2>
+        <iframe data-src="https://html5.gamedistribution.com/5439e7734cf14dd082fe993be28b99db/" loading="lazy"></iframe>
+      </div>
     </div>
-<!-- PAGE 5 -->
-<div class="page">
 
-    <div class="game-card">
+    <!-- PAGE 2 -->
+    <div class="page">
+      <div class="game-card">
+        <h2>Hyper Arena Showdown</h2>
+        <iframe data-src="https://html5.gamedistribution.com/f38d251c8d8a4477aabde9953d8ac971/" scrolling="no" loading="lazy"></iframe>
+      </div>
+
+      <div class="game-card">
+        <h2>Turbo Browser Runner</h2>
+        <iframe data-src="https://html5.gamedistribution.com/343ae1f841604180b7b4cf511da9ab5b/" scrolling="no" loading="lazy"></iframe>
+      </div>
+
+      <div class="game-card">
+        <h2>Combat Strike 3D</h2>
+        <iframe data-src="https://html5.gamedistribution.com/b207ec567c824d109249a0cd7c552275/" scrolling="no" loading="lazy"></iframe>
+      </div>
+
+      <div class="game-card">
+        <h2>Multiplayer Brawl</h2>
+        <iframe data-src="https://html5.gamedistribution.com/e07da43b39e443738d6a84a4a6255c32/" scrolling="no" loading="lazy"></iframe>
+      </div>
+
+      <div class="game-card">
+        <h2>Endless Score Runner</h2>
+        <iframe data-src="https://html5.gamedistribution.com/6ccf5ab92bf4469ea1988aafaba35ca2/" scrolling="no" loading="lazy"></iframe>
+      </div>
+    </div>
+
+    <!-- PAGE 3 -->
+    <div class="page">
+      <div class="game-card">
+        <h2>Relax & Tap</h2>
+        <iframe data-src="https://html5.gamedistribution.com/d27907a8189e423da6fca6b580bfbf84/" scrolling="no" loading="lazy"></iframe>
+      </div>
+
+      <div class="game-card">
+        <h2>High Score Arcade</h2>
+        <iframe data-src="https://html5.gamedistribution.com/6e17d0861e424f3aba356d9e2138b395/" scrolling="no" loading="lazy"></iframe>
+      </div>
+
+      <div class="game-card">
+        <h2>Last Stand Survival</h2>
+        <iframe data-src="https://html5.gamedistribution.com/bb3deebf6a6b43dd97ded3010fa16a00/" scrolling="no" loading="lazy"></iframe>
+      </div>
+
+      <div class="game-card">
+        <h2>Quick Reflexes</h2>
+        <iframe data-src="https://html5.gamedistribution.com/53fc51e1231447d5b5b85e03c2829e47/" scrolling="no" loading="lazy"></iframe>
+      </div>
+
+      <div class="game-card">
+        <h2>Coffee Break Arcade</h2>
+        <iframe data-src="https://html5.gamedistribution.com/cf93ca785ae64b8e9d19444bd54e5976/" scrolling="no" loading="lazy"></iframe>
+      </div>
+    </div>
+
+    <!-- PAGE 4 -->
+    <div class="page">
+      <div class="game-card">
+        <h2>HTML5 Arcade Deluxe</h2>
+        <iframe data-src="https://html5.gamedistribution.com/561d4a2d831d4630a9c29b2c51a3a5bf/" scrolling="no" loading="lazy"></iframe>
+      </div>
+
+      <div class="game-card">
+        <h2>Battlefield Clash</h2>
+        <iframe data-src="https://html5.gamedistribution.com/b19adff25c044cacb3accf8fbc02a5e5/" scrolling="no" loading="lazy"></iframe>
+      </div>
+
+      <div class="game-card">
+        <h2>Instant Arcade Joy</h2>
+        <iframe data-src="https://html5.gamedistribution.com/1adf969783854409b65b5ccb0873ea8a/" scrolling="no" loading="lazy"></iframe>
+      </div>
+
+      <div class="game-card">
+        <h2>Speed Reflex Rush</h2>
+        <iframe data-src="https://html5.gamedistribution.com/2f54e43a475543e0b05a5209e75a9d29/" scrolling="no" loading="lazy"></iframe>
+      </div>
+
+      <div class="game-card">
+        <h2>Arcade Champion</h2>
+        <iframe data-src="https://html5.gamedistribution.com/6b91889aa08e40ffbc1c09be1a8e81ce/" scrolling="no" loading="lazy"></iframe>
+      </div>
+    </div>
+
+    <!-- PAGE 5 -->
+    <div class="page">
+      <div class="game-card">
         <h2>Obby Football Soccer 3D</h2>
-        <iframe 
-            data-src="https://html5.gamedistribution.com/7c03475573ec4a31b3926cc32b29bff1/?gd_sdk_referrer_url=https://gamedistribution.com/games/obby-football-soccer-3d/" 
-            loading="lazy" 
-            scrolling="no">
-        </iframe>
-    </div>
+        <iframe data-src="https://html5.gamedistribution.com/7c03475573ec4a31b3926cc32b29bff1/?gd_sdk_referrer_url=https://gamedistribution.com/games/obby-football-soccer-3d/" loading="lazy" scrolling="no"></iframe>
+      </div>
 
-    <div class="game-card">
+      <div class="game-card">
         <h2>Racing Ball Adventure</h2>
-        <iframe 
-            data-src="https://html5.gamedistribution.com/ddb44f5a2ab242969f0e5df218cb0640/?gd_sdk_referrer_url=https://gamedistribution.com/games/racing-ball-adventure/" 
-            loading="lazy">
-        </iframe>
-    </div>
+        <iframe data-src="https://html5.gamedistribution.com/ddb44f5a2ab242969f0e5df218cb0640/?gd_sdk_referrer_url=https://gamedistribution.com/games/racing-ball-adventure/" loading="lazy"></iframe>
+      </div>
 
-    <div class="game-card">
+      <div class="game-card">
         <h2>Find The Vampire</h2>
-        <iframe 
-            data-src="https://html5.gamedistribution.com/172e0bd0c40442dbae3d4adb42a98433/?gd_sdk_referrer_url=https://gamedistribution.com/games/find-the-vampire/" 
-            loading="lazy">
-        </iframe>
-    </div>
+        <iframe data-src="https://html5.gamedistribution.com/172e0bd0c40442dbae3d4adb42a98433/?gd_sdk_referrer_url=https://gamedistribution.com/games/find-the-vampire/" loading="lazy"></iframe>
+      </div>
 
-    <div class="game-card">
+      <div class="game-card">
         <h2>Accurate 2D</h2>
-        <iframe 
-            data-src="https://html5.gamedistribution.com/28cddc44643242c49335fbe7dbd4354d/?gd_sdk_referrer_url=https://gamedistribution.com/games/accurate-2d/" 
-            loading="lazy">
-        </iframe>
-    </div>
+        <iframe data-src="https://html5.gamedistribution.com/28cddc44643242c49335fbe7dbd4354d/?gd_sdk_referrer_url=https://gamedistribution.com/games/accurate-2d/" loading="lazy"></iframe>
+      </div>
 
-    <div class="game-card">
+      <div class="game-card">
         <h2>Escape School Duel</h2>
-        <iframe 
-            data-src="https://html5.gamedistribution.com/29de0276f9474d58a609a813e9a81cdd/?gd_sdk_referrer_url=https://gamedistribution.com/games/escape-school-duel/" 
-            loading="lazy">
-        </iframe>
+        <iframe data-src="https://html5.gamedistribution.com/29de0276f9474d58a609a813e9a81cdd/?gd_sdk_referrer_url=https://gamedistribution.com/games/escape-school-duel/" loading="lazy"></iframe>
+      </div>
     </div>
 
-</div>
- <!-- PAGE 6 -->
-<div class="page">
-
-    <div class="game-card">
+    <!-- PAGE 6 -->
+    <div class="page">
+      <div class="game-card">
         <h2>Slinky Color Sort</h2>
-        <iframe 
-            data-src="https://html5.gamedistribution.com/19558675273b4c0c92bb03c9cfd2d4f4/?gd_sdk_referrer_url=https://gamedistribution.com/games/slinky-color-sort/" 
-            loading="lazy">
-        </iframe>
-    </div>
+        <iframe data-src="https://html5.gamedistribution.com/19558675273b4c0c92bb03c9cfd2d4f4/?gd_sdk_referrer_url=https://gamedistribution.com/games/slinky-color-sort/" loading="lazy"></iframe>
+      </div>
 
-    <div class="game-card">
+      <div class="game-card">
         <h2>Fish Love Pins</h2>
-        <iframe 
-            data-src="https://html5.gamedistribution.com/bc1f30dfe09445d7846658feaeaacb4d/?gd_sdk_referrer_url=https://gamedistribution.com/games/fish-love-pins/" 
-            loading="lazy">
-        </iframe>
-    </div>
+        <iframe data-src="https://html5.gamedistribution.com/bc1f30dfe09445d7846658feaeaacb4d/?gd_sdk_referrer_url=https://gamedistribution.com/games/fish-love-pins/" loading="lazy"></iframe>
+      </div>
 
-    <div class="game-card">
+      <div class="game-card">
         <h2>Wood Screw Puzzle</h2>
-        <iframe 
-            data-src="https://html5.gamedistribution.com/334b4139271f4f84853307086906a805/?gd_sdk_referrer_url=https://gamedistribution.com/games/wood-screw-puzzle/" 
-            loading="lazy">
-        </iframe>
-    </div>
+        <iframe data-src="https://html5.gamedistribution.com/334b4139271f4f84853307086906a805/?gd_sdk_referrer_url=https://gamedistribution.com/games/wood-screw-puzzle/" loading="lazy"></iframe>
+      </div>
 
-    <div class="game-card">
+      <div class="game-card">
         <h2>Ocean Kids Back To School</h2>
-        <iframe 
-            data-src="https://html5.gamedistribution.com/0a4b7dfd0f75461f84e79b9878b25302/?gd_sdk_referrer_url=https://gamedistribution.com/games/ocean-kids-back-to-school/" 
-            loading="lazy">
-        </iframe>
-    </div>
+        <iframe data-src="https://html5.gamedistribution.com/0a4b7dfd0f75461f84e79b9878b25302/?gd_sdk_referrer_url=https://gamedistribution.com/games/ocean-kids-back-to-school/" loading="lazy"></iframe>
+      </div>
 
-    <div class="game-card">
+      <div class="game-card">
         <h2>Ice Cream Inc.</h2>
-        <iframe 
-            data-src="https://html5.gamedistribution.com/df147ef62c7c489d9969c2b8fd28e7ff/?gd_sdk_referrer_url=https://gamedistribution.com/games/ice-cream-inc./" 
-            loading="lazy">
-        </iframe>
+        <iframe data-src="https://html5.gamedistribution.com/df147ef62c7c489d9969c2b8fd28e7ff/?gd_sdk_referrer_url=https://gamedistribution.com/games/ice-cream-inc./" loading="lazy"></iframe>
+      </div>
     </div>
+  </div>
 
-</div>
-</div>
+  <div class="pagination" id="pagination"></div>
 
-</div>
-<div class="pagination" id="pagination"></div>
-<section style="max-width:900px;margin:40px auto;padding:20px;text-align:center;">
-  <h2>Welcome to Gaming Hub – Free Online Games for Everyone</h2>
+  <section class="info-section">
+    <h2>Level Up Your Gameplay</h2>
+    <p>
+      Built by <strong>SEHANWAL BRO'S</strong>, Crazy Gaming Hub curates fast-loading HTML5 browser games that run smoothly on low-end devices and slower connections with no sign-up required. Check out our blog for tips, guides, and fresh game picks!
+    </p>
+  </section>
 
-  <p>
-    Gaming Hub is a free online gaming website where you can play exciting
-    browser games instantly without downloading or installing anything.
-    Our platform features action games, racing challenges, arcade fun,
-    survival missions, and casual mobile-friendly games that run smoothly
-    on both desktop and smartphone devices.
-  </p>
-
-  <p>
-    We carefully select high-quality HTML5 games to provide fast loading,
-    safe gameplay, and enjoyable entertainment for players of all ages.
-    Whether you want quick fun during a break or long gaming sessions,
-    Gaming Hub makes online gaming simple, free, and accessible anytime.
-  </p>
-
-  <p>
-    In addition to games, our blog shares helpful guides, tips, and the
-    latest updates from the world of online and mobile gaming. Bookmark
-    Gaming Hub and explore new games and fresh content added regularly.
-  </p>
-</section>
-  <!-- Footer -->
-  <footer>SEHANWAL BRO'S</footer>
   <footer>
-   <a href="blog.html">Blog</a> 
-  <a href="about.html">About Us</a> |
-  <a href="contact.html">Contact Us</a> |
-  <a href="privacy-policy.html">Privacy Policy</a> |
-  <a href="terms.html">Terms & Conditions</a>
+    <div>SEHANWAL BRO'S</div>
+    <div style="margin-top: 10px;">
+      <a href="blog.html">Blog</a> |
+      <a href="about.html">About Us</a> |
+      <a href="contact.html">Contact Us</a> |
+      <a href="privacy-policy.html">Privacy Policy</a> |
+      <a href="terms.html">Terms & Conditions</a>
+    </div>
   </footer>
 
- <script>
-  const pages = document.querySelectorAll(".page");
-  const pagination = document.getElementById("pagination");
+  <script>
+    const pages = document.querySelectorAll(".page");
+    const pagination = document.getElementById("pagination");
+    let currentPageIndex = 0;
 
-  function loadIframes(page) {
-    page.querySelectorAll("iframe").forEach(iframe => {
-      if (!iframe.src) {
-        iframe.src = iframe.dataset.src;
+    function loadIframes(page) {
+      page.querySelectorAll("iframe").forEach(iframe => {
+        if (!iframe.src && iframe.dataset.src) {
+          iframe.src = iframe.dataset.src;
+        }
+      });
+    }
+
+    function unloadIframes(page) {
+      page.querySelectorAll("iframe").forEach(iframe => {
+        iframe.removeAttribute("src");
+      });
+    }
+
+    function showPage(index, scrollTop = true) {
+      currentPageIndex = index;
+      pages.forEach((page, i) => {
+        page.classList.remove("search-active");
+        page.querySelectorAll(".game-card").forEach(card => card.classList.remove("hidden-search"));
+        if (i === index) {
+          page.classList.add("active");
+          loadIframes(page);
+        } else {
+          page.classList.remove("active");
+          unloadIframes(page);
+        }
+      });
+
+      document.querySelectorAll(".pagination button").forEach((btn, i) => {
+        btn.classList.toggle("active", i === index);
+      });
+
+      if (scrollTop) {
+        window.scrollTo({ top: 0, behavior: "smooth" });
       }
-    });
-  }
+    }
 
-  function unloadIframes(page) {
-    page.querySelectorAll("iframe").forEach(iframe => {
-      iframe.removeAttribute("src");
+    pages.forEach((_, i) => {
+      const btn = document.createElement("button");
+      btn.textContent = i + 1;
+      btn.onclick = () => showPage(i, true);
+      pagination.appendChild(btn);
     });
-  }
 
-  function showPage(index) {
-    pages.forEach((page, i) => {
-      if (i === index) {
-        page.classList.add("active");
-        loadIframes(page);   // LOAD games
-      } else {
+    showPage(0, false);
+
+    function searchGames() {
+      const query = document.getElementById("searchInput").value.trim().toLowerCase();
+
+      if (!query) {
+        showPage(currentPageIndex, false);
+        return;
+      }
+
+      pages.forEach(page => {
         page.classList.remove("active");
-        unloadIframes(page); // STOP games
+        let pageHasMatch = false;
+
+        page.querySelectorAll(".game-card").forEach(card => {
+          const title = card.querySelector("h2").textContent.toLowerCase();
+          if (title.includes(query)) {
+            card.classList.remove("hidden-search");
+            pageHasMatch = true;
+          } else {
+            card.classList.add("hidden-search");
+          }
+        });
+
+        if (pageHasMatch) {
+          page.classList.add("search-active");
+          loadIframes(page);
+        } else {
+          page.classList.remove("search-active");
+          unloadIframes(page);
+        }
+      });
+    }
+
+    window.addEventListener("load", () => {
+      const spinnerOverlay = document.getElementById("spinner-overlay");
+      if (spinnerOverlay) {
+        setTimeout(() => {
+          spinnerOverlay.classList.add("hidden");
+          setTimeout(() => {
+            spinnerOverlay.style.display = "none";
+          }, 500);
+        }, 600);
       }
     });
-
-    document.querySelectorAll(".pagination button").forEach((btn, i) => {
-      btn.classList.toggle("active", i === index);
-    });
-
-    window.scrollTo(0, 0);
-  }
-
-  pages.forEach((page, i) => {
-    const btn = document.createElement("button");
-    btn.textContent = i + 1;
-    btn.onclick = () => showPage(i);
-    pagination.appendChild(btn);
-  });
-
-  showPage(0); // load first page
-</script>
-
-<script>
-document.addEventListener("DOMContentLoaded", () => {
-  const games = document.querySelectorAll('.game');
-  games.forEach((game, index) => {
-    game.style.animationDelay = `${index * 0.2}s`;
-  });
-});
-</script>
-
-
-<script>
-  window.addEventListener('load', function() {
-    const spinnerOverlay = document.getElementById('spinner-overlay');
-    if (spinnerOverlay) {
-      spinnerOverlay.style.display = 'none';
-    }
-  });
-</script>
-
-<script>
-  window.addEventListener('load', function() {
-    const spinnerOverlay = document.getElementById('spinner-overlay');
-    if (spinnerOverlay) {
-      setTimeout(() => {
-        spinnerOverlay.classList.add('hidden');
-        setTimeout(() => {
-          spinnerOverlay.style.display = 'none';
-        }, 500); // matches CSS fade duration
-      }, 2000); // keep spinner visible 2 seconds for testing
-    }
-  });
-</script>
-
-<script>
-function searchGames() {
-  let input = document.getElementById("searchInput").value.toLowerCase();
-  let games = document.getElementsByClassName("game-card");
-
-  for (let i = 0; i < games.length; i++) {
-    let text = games[i].textContent.toLowerCase();
-
-    if (text.includes(input)) {
-      games[i].style.display = "";
-    } else {
-      games[i].style.display = "none";
-    }
-  }
-}
-</script>
-  
+  </script>
 </body>
-
 </html>
-
-
-
-
- 
-
-
-
-
-
-
-
-
